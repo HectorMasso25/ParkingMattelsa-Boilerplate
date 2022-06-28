@@ -5,13 +5,24 @@ using ParkingMattelsa.Authorization.Users;
 using ParkingMattelsa.MultiTenancy;
 using Abp.Localization;
 using System;
+using ParkingMattelsa.Models;
 
 namespace ParkingMattelsa.EntityFrameworkCore
 {
     public class ParkingMattelsaDbContext : AbpZeroDbContext<Tenant, Role, User, ParkingMattelsaDbContext>
     {
         /* Define a DbSet for each entity of the application */
-        
+
+        public DbSet<Empleado> Empleados { get; set; }
+
+        public DbSet<TipoVehiculo> TipoVehiculo { get; set; }
+
+        public DbSet<Celda> Celda { get; set; }
+
+        public DbSet<Vehiculo> Vehiculos { get; set; }
+
+
+        public DbSet<Registro> Registro { get; set; }
         public ParkingMattelsaDbContext(DbContextOptions<ParkingMattelsaDbContext> options)
             : base(options)
         {
