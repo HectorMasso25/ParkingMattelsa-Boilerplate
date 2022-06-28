@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Abp.Application.Editions;
 using Abp.Application.Features;
 using ParkingMattelsa.Editions;
+using System;
 
 namespace ParkingMattelsa.EntityFrameworkCore.Seed.Host
 {
@@ -25,6 +26,7 @@ namespace ParkingMattelsa.EntityFrameworkCore.Seed.Host
             var defaultEdition = _context.Editions.IgnoreQueryFilters().FirstOrDefault(e => e.Name == EditionManager.DefaultEditionName);
             if (defaultEdition == null)
             {
+                
                 defaultEdition = new Edition { Name = EditionManager.DefaultEditionName, DisplayName = EditionManager.DefaultEditionName };
                 _context.Editions.Add(defaultEdition);
                 _context.SaveChanges();

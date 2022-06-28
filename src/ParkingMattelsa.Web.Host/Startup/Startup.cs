@@ -123,6 +123,8 @@ namespace ParkingMattelsa.Web.Host.Startup
                     .GetManifestResourceStream("ParkingMattelsa.Web.Host.wwwroot.swagger.ui.index.html");
                 options.DisplayRequestDuration(); // Controls the display of the request duration (in milliseconds) for "Try it out" requests.  
             }); // URL: /swagger
+
+            AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
         }
         
         private void ConfigureSwagger(IServiceCollection services)

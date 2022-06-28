@@ -12,6 +12,9 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="6.0.5" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ParkingMattelsa.Core\ParkingMattelsa.Core.csproj" />
   </ItemGroup>
 </Project>

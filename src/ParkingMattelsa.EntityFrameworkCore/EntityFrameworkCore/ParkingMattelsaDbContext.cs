@@ -3,6 +3,8 @@ using Abp.Zero.EntityFrameworkCore;
 using ParkingMattelsa.Authorization.Roles;
 using ParkingMattelsa.Authorization.Users;
 using ParkingMattelsa.MultiTenancy;
+using Abp.Localization;
+using System;
 
 namespace ParkingMattelsa.EntityFrameworkCore
 {
@@ -13,6 +15,17 @@ namespace ParkingMattelsa.EntityFrameworkCore
         public ParkingMattelsaDbContext(DbContextOptions<ParkingMattelsaDbContext> options)
             : base(options)
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+            AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
+           
+        }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<ApplicationLanguageText>()
+                .Property(p => p.Value)
+                .HasMaxLength(100); // any integer that is smaller than 10485760
         }
     }
 }

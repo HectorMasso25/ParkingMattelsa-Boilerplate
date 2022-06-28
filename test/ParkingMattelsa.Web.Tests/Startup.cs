@@ -66,6 +66,7 @@ namespace ParkingMattelsa.Web.Tests
             {
                 endpoints.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
             });
+            AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
         }
 
         private void UseInMemoryDb(IServiceProvider serviceProvider)
