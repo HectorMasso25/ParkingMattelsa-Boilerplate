@@ -47,7 +47,8 @@ namespace ParkingMattelsa.Models
 
         public TipoVehiculo GetTipoVehiculoByID(int id)
         {
-            return _repositoryTipoVehiculo.Get(id);
+            var tipo = _repositoryTipoVehiculo.FirstOrDefault(t => t.Id == id);
+            return tipo;
         }
 
         public void Update(TipoVehiculo entity)

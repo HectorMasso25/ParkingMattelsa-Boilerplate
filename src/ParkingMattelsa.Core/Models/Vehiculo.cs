@@ -44,7 +44,5 @@ namespace ParkingMattelsa.Models
         [Column("photo")]
         public string Photo { get; set; }
 
-        public string NombreTipo { get; set; } = null;
-        public string NombreProp { get; set; } = null;
     }
 }

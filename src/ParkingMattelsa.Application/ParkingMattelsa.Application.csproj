@@ -17,11 +17,4 @@
   <ItemGroup>
     <ProjectReference Include="..\ParkingMattelsa.Core\ParkingMattelsa.Core.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Empleados\" />
-    <Folder Include="Celdas\" />
-    <Folder Include="Registros\" />
-    <Folder Include="Vehiculos\" />
-    <Folder Include="TipoVehiculos\" />
-  </ItemGroup>
 </Project>

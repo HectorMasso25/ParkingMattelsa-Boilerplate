@@ -45,9 +45,10 @@ namespace ParkingMattelsa.Models
             return _repositoryEmpleado.GetAllList();
         }
 
-        public Empleado GetEmpleadoByID(int id)
+        public Empleado GetEmpleadoByID(int cc)
         {
-            return _repositoryEmpleado.Get(id);
+            var empleado = _repositoryEmpleado.FirstOrDefault(e =>e.Cc == cc);
+            return empleado;
         }
 
         public void Update(Empleado entity)

@@ -47,7 +47,8 @@ namespace ParkingMattelsa.Models
 
         public Celda GetCeldaByID(int id)
         {
-            return _repositoryCelda.Get(id);
+            var celda = _repositoryCelda.FirstOrDefault(c =>c.Id == id);
+            return celda;
         }
 
         public void Update(Celda entity)
