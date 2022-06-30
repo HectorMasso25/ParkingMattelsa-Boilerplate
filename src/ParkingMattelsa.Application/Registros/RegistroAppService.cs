@@ -19,6 +19,9 @@ namespace ParkingMattelsa.Registros
         }
         public async Task Create(CreateRegistroInput input)
         {
+            if (input.FechaSalida.ToString() =="") {
+                input.FechaSalida = DateTime.MaxValue;
+            }
             var config = new MapperConfiguration(cfg => cfg.CreateMap<CreateRegistroInput, Registro>());
             var mapper = new Mapper(config);
             Registro output = mapper.Map<Registro>(input);

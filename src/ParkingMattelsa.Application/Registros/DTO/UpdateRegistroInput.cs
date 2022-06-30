@@ -16,12 +16,11 @@ namespace ParkingMattelsa.Registros.DTO
 
         public DateTime FechaIngreso { get; set; }
 
-        public TimeSpan HoraIngreso { get; set; }
+        public DateTime HoraIngreso { get; set; }
 
         public DateTime FechaSalida { get; set; }
 
-        public TimeSpan HoraSalida { get; set; } = TimeSpan.MinValue;
-
+        public DateTime HoraSalida { get; set; }
         public int Celda { get; set; }
     }
 }

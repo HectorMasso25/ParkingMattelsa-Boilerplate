@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ParkingMattelsa.TipoVehiculos.DTO;
 
 namespace ParkingMattelsa.Vehiculos.DTO
 {
@@ -30,5 +26,6 @@ namespace ParkingMattelsa.Vehiculos.DTO
 
 
         public string Photo { get; set; }
+        
     }
 }

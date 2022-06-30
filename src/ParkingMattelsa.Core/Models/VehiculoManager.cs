@@ -9,11 +9,43 @@ namespace ParkingMattelsa.Models
     public class VehiculoManager : DomainService, IVehiculoManager
     {
         private readonly IRepository<Vehiculo> _repositoryVehiculo;
-        public VehiculoManager(IRepository<Vehiculo> repositoryVehiculo)
+        private readonly IRepository<TipoVehiculo> _repositoryTipoVehiculo;
+        private readonly IRepository<Empleado> _repositoryEmpleado;
+
+        public VehiculoManager(IRepository<Vehiculo> repositoryVehiculo, IRepository<TipoVehiculo> repositoryTipoVehiculo, IRepository<Empleado> repositoryEmpleado)
         {
             _repositoryVehiculo = repositoryVehiculo;
+            _repositoryTipoVehiculo = repositoryTipoVehiculo;
+            _repositoryEmpleado = repositoryEmpleado;
         }
+        private Vehiculo Validation(Vehiculo veh) { 
+          var tp =  _repositoryTipoVehiculo.FirstOrDefault(v => v.Id == veh.TipoId);
+          var emp = _repositoryEmpleado.FirstOrDefault(e => e.Cc == veh.PropietarioId);
+            if (tp != null)
+            {
+                veh.TipoVehiculo = tp;
+                
 
+            }
+            else
+            {
+                throw new UserFriendlyException("Tipo de Vehiculo no Existe");
+                
+            }
+            if (emp != null)
+            {
+                veh.Empleado = emp;
+
+
+            }
+            else
+            {
+                throw new UserFriendlyException("Propietario no Existe");
+
+            }
+            return veh;
+        
+        }
         public async Task<Vehiculo> Create(Vehiculo entity)
         {
             var vehiculo = _repositoryVehiculo.FirstOrDefault(v => v.Placa == entity.Placa);
@@ -23,7 +55,8 @@ namespace ParkingMattelsa.Models
             }
             else
             {
-                return await _repositoryVehiculo.InsertAsync(entity);
+               
+                return await _repositoryVehiculo.InsertAsync(Validation(entity));
             }
         }
 
@@ -53,7 +86,7 @@ namespace ParkingMattelsa.Models
 
         public void Update(Vehiculo entity)
         {
-            _repositoryVehiculo.Update(entity);
+            _repositoryVehiculo.Update(Validation(entity));
         }
     }
 }

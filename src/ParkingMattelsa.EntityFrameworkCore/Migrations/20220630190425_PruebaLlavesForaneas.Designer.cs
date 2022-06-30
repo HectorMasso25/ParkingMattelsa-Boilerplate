@@ -12,14 +12,14 @@ using ParkingMattelsa.EntityFrameworkCore;
 namespace ParkingMattelsa.Migrations
 {
     [DbContext(typeof(ParkingMattelsaDbContext))]
-    [Migration("20220628193856_Tipo-Vehiculo-Registro")]
-    partial class TipoVehiculoRegistro
+    [Migration("20220630190425_PruebaLlavesForaneas")]
+    partial class PruebaLlavesForaneas
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.5")
+                .HasAnnotation("ProductVersion", "6.0.6")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -1566,6 +1566,278 @@ namespace ParkingMattelsa.Migrations
                     b.ToTable("AbpUsers");
                 });
 
+            modelBuilder.Entity("ParkingMattelsa.Models.Celda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("estado");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("celda");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Empleado", b =>
+                {
+                    b.Property<int>("Cc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("cc");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Cc"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("NombreEmpleado")
+                        .HasColumnType("text")
+                        .HasColumnName("nombre");
+
+                    b.HasKey("Cc");
+
+                    b.ToTable("empleado");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Registro", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CcIngreso")
+                        .HasColumnType("integer")
+                        .HasColumnName("cc_ingreso");
+
+                    b.Property<int>("Celda")
+                        .HasColumnType("integer")
+                        .HasColumnName("celda_ingreso");
+
+                    b.Property<int?>("CeldaInfoId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int?>("EmpleadoCc")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaIngreso")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("fecha_ingreso");
+
+                    b.Property<DateTime?>("FechaSalida")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("fecha_salida");
+
+                    b.Property<DateTime>("HoraIngreso")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("hora_ingreso");
+
+                    b.Property<DateTime?>("HoraSalida")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("hora_salida");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("VehiculoIngreso")
+                        .HasColumnType("text")
+                        .HasColumnName("vehiculo_ingreso");
+
+                    b.Property<string>("VehiculoPlaca")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CeldaInfoId");
+
+                    b.HasIndex("EmpleadoCc");
+
+                    b.HasIndex("VehiculoPlaca");
+
+                    b.ToTable("registro");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.TipoVehiculo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Nombre")
+                        .HasColumnType("text")
+                        .HasColumnName("nombre");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("tipo_vehiculo");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Vehiculo", b =>
+                {
+                    b.Property<string>("Placa")
+                        .HasColumnType("text")
+                        .HasColumnName("placa");
+
+                    b.Property<int>("Cilindraje")
+                        .HasColumnType("integer")
+                        .HasColumnName("cilindraje");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("CreatorUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("DeleterUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime?>("DeletionTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<int?>("EmpleadoCc")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("LastModificationTime")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<long?>("LastModifierUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Modelo")
+                        .HasColumnType("integer")
+                        .HasColumnName("modelo");
+
+                    b.Property<int>("NumPuertas")
+                        .HasColumnType("integer")
+                        .HasColumnName("num_puertas");
+
+                    b.Property<string>("Photo")
+                        .HasColumnType("text")
+                        .HasColumnName("photo");
+
+                    b.Property<int>("PropietarioId")
+                        .HasColumnType("integer")
+                        .HasColumnName("propietario");
+
+                    b.Property<int>("Tiempos")
+                        .HasColumnType("integer")
+                        .HasColumnName("tiempos");
+
+                    b.Property<int>("TipoId")
+                        .HasColumnType("integer")
+                        .HasColumnName("tipo");
+
+                    b.Property<int?>("TipoVehiculoId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Placa");
+
+                    b.HasIndex("EmpleadoCc");
+
+                    b.HasIndex("TipoVehiculoId");
+
+                    b.ToTable("vehiculo");
+                });
+
             modelBuilder.Entity("ParkingMattelsa.MultiTenancy.Tenant", b =>
                 {
                     b.Property<int>("Id")
@@ -1846,6 +2118,42 @@ namespace ParkingMattelsa.Migrations
                     b.Navigation("DeleterUser");
 
                     b.Navigation("LastModifierUser");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Registro", b =>
+                {
+                    b.HasOne("ParkingMattelsa.Models.Celda", "CeldaInfo")
+                        .WithMany()
+                        .HasForeignKey("CeldaInfoId");
+
+                    b.HasOne("ParkingMattelsa.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoCc");
+
+                    b.HasOne("ParkingMattelsa.Models.Vehiculo", "Vehiculo")
+                        .WithMany()
+                        .HasForeignKey("VehiculoPlaca");
+
+                    b.Navigation("CeldaInfo");
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Vehiculo", b =>
+                {
+                    b.HasOne("ParkingMattelsa.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoCc");
+
+                    b.HasOne("ParkingMattelsa.Models.TipoVehiculo", "TipoVehiculo")
+                        .WithMany()
+                        .HasForeignKey("TipoVehiculoId");
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("TipoVehiculo");
                 });
 
             modelBuilder.Entity("ParkingMattelsa.MultiTenancy.Tenant", b =>

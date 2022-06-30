@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ParkingMattelsa.Models
 {
+    [Table("registro")]
     public class Registro: FullAuditedEntity
     {
         [Column("id")]
@@ -13,10 +14,12 @@ namespace ParkingMattelsa.Models
 
         [Column("cc_ingreso")]
         [Display(Name = "Empleado")]
+        [ForeignKey("empleado")]
         public int CcIngreso { get; set; }
 
         [Column("vehiculo_ingreso")]
         [Display(Name = "Placa Vehiculo")]
+        [ForeignKey("vehiculo")]
         public string VehiculoIngreso { get; set; }
 
         [Column("fecha_ingreso")]
@@ -28,23 +31,30 @@ namespace ParkingMattelsa.Models
         [Column("hora_ingreso")]
         [Display(Name = "Hora de Ingreso")]
         [DataType(DataType.Time)]
-
-        public TimeSpan HoraIngreso { get; set; }
+        [DisplayFormat(DataFormatString = "{H:mm:ss}")]
+        public DateTime HoraIngreso { get; set; }
 
         [Column("fecha_salida")]
         [Display(Name = "Fecha de Salida")]
         [DataType(DataType.Date)]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
-        public DateTime FechaSalida { get; set; }
+
+        public Nullable<DateTime> FechaSalida { get; set; }
 
         [Column("hora_salida")]
         [Display(Name = "Hora de Salida")]
         [DataType(DataType.Time)]
-
-        public TimeSpan HoraSalida { get; set; } = System.TimeSpan.MinValue;
+        [DisplayFormat(DataFormatString = "{H:mm:ss}")]
+        public Nullable<DateTime> HoraSalida { get; set; }
 
         [Column("celda_ingreso")]
         [Display(Name = "Número Parqueadero")]
+        [ForeignKey("celda")]
         public int Celda { get; set; }
+
+       
+        public virtual Empleado Empleado { get; set; }
+        public virtual Celda CeldaInfo { get; set; }
+        public virtual Vehiculo Vehiculo { get; set; }
     }
 }

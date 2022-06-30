@@ -12,7 +12,7 @@ using ParkingMattelsa.EntityFrameworkCore;
 namespace ParkingMattelsa.Migrations
 {
     [DbContext(typeof(ParkingMattelsaDbContext))]
-    [Migration("20220629185445_Test")]
+    [Migration("20220630203114_Test")]
     partial class Test
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1665,6 +1665,9 @@ namespace ParkingMattelsa.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("celda_ingreso");
 
+                    b.Property<int?>("CeldaInfoId")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("timestamp without time zone");
 
@@ -1677,20 +1680,23 @@ namespace ParkingMattelsa.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<int?>("EmpleadoCc")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("FechaIngreso")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("fecha_ingreso");
 
-                    b.Property<DateTime>("FechaSalida")
+                    b.Property<DateTime?>("FechaSalida")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("fecha_salida");
 
-                    b.Property<TimeSpan>("HoraIngreso")
-                        .HasColumnType("interval")
+                    b.Property<DateTime>("HoraIngreso")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("hora_ingreso");
 
-                    b.Property<TimeSpan>("HoraSalida")
-                        .HasColumnType("interval")
+                    b.Property<DateTime?>("HoraSalida")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("hora_salida");
 
                     b.Property<bool>("IsDeleted")
@@ -1706,9 +1712,18 @@ namespace ParkingMattelsa.Migrations
                         .HasColumnType("text")
                         .HasColumnName("vehiculo_ingreso");
 
+                    b.Property<string>("VehiculoPlaca")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Registro");
+                    b.HasIndex("CeldaInfoId");
+
+                    b.HasIndex("EmpleadoCc");
+
+                    b.HasIndex("VehiculoPlaca");
+
+                    b.ToTable("registro");
                 });
 
             modelBuilder.Entity("ParkingMattelsa.Models.TipoVehiculo", b =>
@@ -1772,6 +1787,9 @@ namespace ParkingMattelsa.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("timestamp without time zone");
 
+                    b.Property<int>("EmpleadoCc")
+                        .HasColumnType("integer");
+
                     b.Property<int>("Id")
                         .HasColumnType("integer");
 
@@ -1787,12 +1805,6 @@ namespace ParkingMattelsa.Migrations
                     b.Property<int>("Modelo")
                         .HasColumnType("integer")
                         .HasColumnName("modelo");
-
-                    b.Property<string>("NombreProp")
-                        .HasColumnType("text");
-
-                    b.Property<string>("NombreTipo")
-                        .HasColumnType("text");
 
                     b.Property<int>("NumPuertas")
                         .HasColumnType("integer")
@@ -1814,7 +1826,14 @@ namespace ParkingMattelsa.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("tipo");
 
+                    b.Property<int>("TipoVehiculoId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Placa");
+
+                    b.HasIndex("EmpleadoCc");
+
+                    b.HasIndex("TipoVehiculoId");
 
                     b.ToTable("vehiculo");
                 });
@@ -2099,6 +2118,46 @@ namespace ParkingMattelsa.Migrations
                     b.Navigation("DeleterUser");
 
                     b.Navigation("LastModifierUser");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Registro", b =>
+                {
+                    b.HasOne("ParkingMattelsa.Models.Celda", "CeldaInfo")
+                        .WithMany()
+                        .HasForeignKey("CeldaInfoId");
+
+                    b.HasOne("ParkingMattelsa.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoCc");
+
+                    b.HasOne("ParkingMattelsa.Models.Vehiculo", "Vehiculo")
+                        .WithMany()
+                        .HasForeignKey("VehiculoPlaca");
+
+                    b.Navigation("CeldaInfo");
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("Vehiculo");
+                });
+
+            modelBuilder.Entity("ParkingMattelsa.Models.Vehiculo", b =>
+                {
+                    b.HasOne("ParkingMattelsa.Models.Empleado", "Empleado")
+                        .WithMany()
+                        .HasForeignKey("EmpleadoCc")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ParkingMattelsa.Models.TipoVehiculo", "TipoVehiculo")
+                        .WithMany()
+                        .HasForeignKey("TipoVehiculoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empleado");
+
+                    b.Navigation("TipoVehiculo");
                 });
 
             modelBuilder.Entity("ParkingMattelsa.MultiTenancy.Tenant", b =>

@@ -10,9 +10,56 @@ namespace ParkingMattelsa.Models
     public class RegistroManager : DomainService, IRegistroManager
     {
         private readonly IRepository<Registro> _repositoryRegistro;
-        public RegistroManager(IRepository<Registro> registrroRepository)
+        private readonly IRepository<Vehiculo> _repositoryVehiculo;
+        private readonly IRepository<Empleado> _repositoryEmpleado;
+        private readonly IRepository<Celda> _repositoryCelda;
+        public RegistroManager(IRepository<Registro> registrroRepository, IRepository<Vehiculo> repositoryVehiculo, IRepository<Empleado> repositoryEmpleado, IRepository<Celda> repositoryCelda)
         {
             _repositoryRegistro = registrroRepository;
+            _repositoryVehiculo = repositoryVehiculo;
+            _repositoryEmpleado = repositoryEmpleado;
+            _repositoryCelda = repositoryCelda;
+        }
+        private Registro Validation(Registro reg)
+        {
+            var vh = _repositoryVehiculo.FirstOrDefault(v => v.Placa == reg.VehiculoIngreso);
+            var emp = _repositoryEmpleado.FirstOrDefault(e => e.Cc == reg.CcIngreso);
+            var cel = _repositoryCelda.FirstOrDefault(c => c.Id == reg.Celda && c.Estado == "Disponible");
+            if (vh != null)
+            {
+                reg.Vehiculo = vh;
+
+
+            }
+            else
+            {
+                throw new UserFriendlyException("Vehiculo no Existe");
+
+            }
+            if (emp != null)
+            {
+                reg.Empleado = emp;
+
+
+            }
+            else
+            {
+                throw new UserFriendlyException("Empleado no Existe");
+
+            }
+            if (cel != null)
+            {
+                reg.CeldaInfo = cel;
+
+
+            }
+            else
+            {
+                throw new UserFriendlyException("Celda no Existe o No Disponible");
+
+            }
+            return reg;
+
         }
 
         public async Task<Registro> Create(Registro entity)
@@ -24,7 +71,8 @@ namespace ParkingMattelsa.Models
             }
             else
             {
-                return await _repositoryRegistro.InsertAsync(entity);
+                
+                return await _repositoryRegistro.InsertAsync(Validation(entity));
             }
         }
 
@@ -48,12 +96,22 @@ namespace ParkingMattelsa.Models
 
         public Registro GetRegistroByID(int id)
         {
-            return _repositoryRegistro.Get(id);
+            var registro = _repositoryRegistro.FirstOrDefault(r => r.Id == id);
+            if (registro == null)
+            {
+                throw new UserFriendlyException("Registro No Encontrado");
+            }
+            else 
+            {
+                return registro;
+
+            }
+            
         }
 
         public void Update(Registro entity)
         {
-            _repositoryRegistro.Update(entity);
+            _repositoryRegistro.Update(Validation(entity));
         }
     }
 }

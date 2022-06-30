@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ParkingMattelsa.Registros.DTO
 {
@@ -16,11 +12,11 @@ namespace ParkingMattelsa.Registros.DTO
 
         public DateTime FechaIngreso { get; set; }
 
-        public TimeSpan HoraIngreso { get; set; }
+        public DateTime HoraIngreso { get; set; }
 
         public DateTime FechaSalida { get; set; }
 
-        public TimeSpan HoraSalida { get; set; } = TimeSpan.MinValue;
+        public DateTime HoraSalida { get; set; }
 
         public int Celda { get; set; }
     }

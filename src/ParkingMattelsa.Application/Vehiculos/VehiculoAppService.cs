@@ -2,20 +2,20 @@
 using AutoMapper;
 using ParkingMattelsa.Models;
 using ParkingMattelsa.Vehiculos.DTO;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace ParkingMattelsa.Vehiculos
 {
-    public class VehiculoAppService: ApplicationService, IVehiculoAppService
+    public class VehiculoAppService : ApplicationService, IVehiculoAppService
     {
         private readonly IVehiculoManager _vehiculoManager;
+
         public VehiculoAppService(IVehiculoManager vehiculoManager)
         {
             _vehiculoManager = vehiculoManager;
+
         }
 
         public async Task Create(CreateVehiculoInput input)

@@ -44,5 +44,10 @@ namespace ParkingMattelsa.Models
         [Column("photo")]
         public string Photo { get; set; }
 
+        [Required]
+        public virtual Empleado Empleado { get; set; }
+
+        [Required]
+        public virtual TipoVehiculo TipoVehiculo { get; set; }
     }
 }
