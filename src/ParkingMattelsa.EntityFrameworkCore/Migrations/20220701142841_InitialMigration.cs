@@ -837,7 +837,8 @@ namespace ParkingMattelsa.Migrations
                     modelo = table.Column<int>(type: "integer", nullable: false),
                     num_puertas = table.Column<int>(type: "integer", nullable: false),
                     photo = table.Column<string>(type: "text", nullable: true),
-                    EmpleadoCc = table.Column<int>(type: "integer", nullable: true),
+                    EmpleadoCc = table.Column<int>(type: "integer", nullable: false),
+                    TipoVehiculoId = table.Column<int>(type: "integer", nullable: false),
                     Id = table.Column<int>(type: "integer", nullable: false),
                     CreationTime = table.Column<DateTime>(type: "timestamp without time zone", nullable: false),
                     CreatorUserId = table.Column<long>(type: "bigint", nullable: true),
@@ -854,7 +855,14 @@ namespace ParkingMattelsa.Migrations
                         name: "FK_vehiculo_empleado_EmpleadoCc",
                         column: x => x.EmpleadoCc,
                         principalTable: "empleado",
-                        principalColumn: "cc");
+                        principalColumn: "cc",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_vehiculo_tipo_vehiculo_TipoVehiculoId",
+                        column: x => x.TipoVehiculoId,
+                        principalTable: "tipo_vehiculo",
+                        principalColumn: "id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -1373,6 +1381,11 @@ namespace ParkingMattelsa.Migrations
                 name: "IX_vehiculo_EmpleadoCc",
                 table: "vehiculo",
                 column: "EmpleadoCc");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_vehiculo_TipoVehiculoId",
+                table: "vehiculo",
+                column: "TipoVehiculoId");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -1462,9 +1475,6 @@ namespace ParkingMattelsa.Migrations
                 name: "registro");
 
             migrationBuilder.DropTable(
-                name: "tipo_vehiculo");
-
-            migrationBuilder.DropTable(
                 name: "AbpDynamicEntityProperties");
 
             migrationBuilder.DropTable(
@@ -1496,6 +1506,9 @@ namespace ParkingMattelsa.Migrations
 
             migrationBuilder.DropTable(
                 name: "empleado");
+
+            migrationBuilder.DropTable(
+                name: "tipo_vehiculo");
         }
     }
 }

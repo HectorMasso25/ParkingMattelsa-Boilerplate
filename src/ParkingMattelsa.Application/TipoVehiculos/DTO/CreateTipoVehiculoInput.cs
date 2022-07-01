@@ -8,7 +8,7 @@ namespace ParkingMattelsa.TipoVehiculos.DTO
 {
     public class CreateTipoVehiculoInput
     {
-        public int Id { get; set; }
+        //public int Id { get; set; }
         public string Nombre { get; set; }
     }
 }

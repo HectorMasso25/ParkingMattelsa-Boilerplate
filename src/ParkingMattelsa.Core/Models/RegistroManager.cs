@@ -62,7 +62,7 @@ namespace ParkingMattelsa.Models
 
         }
 
-        public async Task<Registro> Create(Registro entity)
+        public async Task<Registro>  Create(Registro entity)
         {
             var registro = _repositoryRegistro.FirstOrDefault(r => r.Id == entity.Id);
             if (registro != null)

@@ -21,6 +21,7 @@ namespace ParkingMattelsa.Registros
         {
             if (input.FechaSalida.ToString() =="") {
                 input.FechaSalida = DateTime.MaxValue;
+                input.HoraSalida = DateTime.MaxValue;
             }
             var config = new MapperConfiguration(cfg => cfg.CreateMap<CreateRegistroInput, Registro>());
             var mapper = new Mapper(config);

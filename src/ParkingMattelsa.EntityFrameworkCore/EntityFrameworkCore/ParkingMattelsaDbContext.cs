@@ -6,6 +6,7 @@ using ParkingMattelsa.MultiTenancy;
 using Abp.Localization;
 using System;
 using ParkingMattelsa.Models;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ParkingMattelsa.EntityFrameworkCore
 {
@@ -38,7 +39,7 @@ namespace ParkingMattelsa.EntityFrameworkCore
                 .Property(p => p.Value)
                 .HasMaxLength(100); // any integer that is smaller than 10485760
 
-            
+           
             base.OnModelCreating(modelBuilder);
         }
     }

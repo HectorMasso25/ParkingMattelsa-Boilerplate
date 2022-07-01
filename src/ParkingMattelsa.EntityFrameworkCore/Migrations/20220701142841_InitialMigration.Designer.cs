@@ -12,8 +12,8 @@ using ParkingMattelsa.EntityFrameworkCore;
 namespace ParkingMattelsa.Migrations
 {
     [DbContext(typeof(ParkingMattelsaDbContext))]
-    [Migration("20220630190425_PruebaLlavesForaneas")]
-    partial class PruebaLlavesForaneas
+    [Migration("20220701142841_InitialMigration")]
+    partial class InitialMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -1787,7 +1787,7 @@ namespace ParkingMattelsa.Migrations
                     b.Property<DateTime?>("DeletionTime")
                         .HasColumnType("timestamp without time zone");
 
-                    b.Property<int?>("EmpleadoCc")
+                    b.Property<int>("EmpleadoCc")
                         .HasColumnType("integer");
 
                     b.Property<int>("Id")
@@ -1826,7 +1826,7 @@ namespace ParkingMattelsa.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("tipo");
 
-                    b.Property<int?>("TipoVehiculoId")
+                    b.Property<int>("TipoVehiculoId")
                         .HasColumnType("integer");
 
                     b.HasKey("Placa");
@@ -2145,11 +2145,15 @@ namespace ParkingMattelsa.Migrations
                 {
                     b.HasOne("ParkingMattelsa.Models.Empleado", "Empleado")
                         .WithMany()
-                        .HasForeignKey("EmpleadoCc");
+                        .HasForeignKey("EmpleadoCc")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("ParkingMattelsa.Models.TipoVehiculo", "TipoVehiculo")
                         .WithMany()
-                        .HasForeignKey("TipoVehiculoId");
+                        .HasForeignKey("TipoVehiculoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Empleado");
 

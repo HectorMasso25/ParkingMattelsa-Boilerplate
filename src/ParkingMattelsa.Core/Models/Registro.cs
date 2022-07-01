@@ -8,8 +8,9 @@ namespace ParkingMattelsa.Models
     [Table("registro")]
     public class Registro: FullAuditedEntity
     {
-        [Column("id")]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         [Key]
+        [Column("id")]
         public int Id { get; set; }
 
         [Column("cc_ingreso")]

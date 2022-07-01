@@ -7,6 +7,7 @@ namespace ParkingMattelsa.Models
     [Table("tipo_vehiculo")]
     public class TipoVehiculo: FullAuditedEntity
     {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         [Column("id")]
         [Key]
         public int Id { get; set; }

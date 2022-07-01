@@ -4,7 +4,7 @@ namespace ParkingMattelsa.Registros.DTO
 {
     public class CreateRegistroInput
     {
-        public int Id { get; set; }
+       // public int Id { get; set; }
 
         public int CcIngreso { get; set; }
 
